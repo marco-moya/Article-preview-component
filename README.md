@@ -36,8 +36,8 @@ Los usuarios deben poder:
 
 ### Enlaces  
 
-- URL de la solución: [GitHub](https://github.com/marco-moya/Article-preview-component-solution/)  
-- Sitio en vivo: [GitHub Page](https://marco-moya.github.io/Article-preview-component-solution)  
+- URL de la solución: [GitHub](https://github.com/marco-moya/Article-preview-component/)  
+- Sitio en vivo: [GitHub Pages](https://marco-moya.github.io/Article-preview-component)  
 
 ---
 
