@@ -1,0 +1,239 @@
+$Very-Dark-Grayish-Blue: hsl(217, 19%, 35%);
+$Desaturated-Dark-Blue: hsl(214, 17%, 51%);
+$Grayish-Blue: hsl(212, 23%, 69%);
+$Light-Grayish-Blue: hsl(210, 46%, 95%);
+$font-Manrope: "Manrope", sans-serif;
+
+@mixin content-diection($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+}
+
+@mixin content-alignment($justify: center, $align: center) {
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == desktop {
+    @media (min-width: 48rem) { @content; }
+  }
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  @include content-diection(column);
+  @include content-alignment();
+  font-family: $font-Manrope;
+  background-color: $Light-Grayish-Blue;
+}
+.article-preview {
+  width: 100%;
+  padding: 1rem;
+  @include content-diection(column);
+  @include content-alignment();
+  
+  &__card {
+    width: 100%;
+    max-width: 300px;
+    @include content-diection(column);
+    @include content-alignment();
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    border-radius: 10px;
+    background-color: white;
+
+    @include respond-to(desktop) {
+      max-width: 700px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      grid-template-areas: "image content" "image footer";
+      gap: 0;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    padding: 0 1.5rem;
+    margin-top: 1rem;
+    @include content-diection(column);
+    gap: 1rem;
+    line-height: 1.2rem;
+    grid-area: content;
+    
+    @include respond-to(desktop) {
+      padding: 0 2rem;
+    }
+  }
+
+  &__image-wrapper{
+    width: 100%;
+    height: 175px;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+    position: relative;
+    grid-area: image;
+    
+    @include respond-to(desktop) {
+      height: 280px;
+      height: 250px;
+      border-radius: 10px 0 0 10px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    
+    @include respond-to(desktop) {
+      width: 350px;
+      height: auto;
+    }
+  }
+
+  &__title {
+    font-size: 0.9rem;
+    color: $Very-Dark-Grayish-Blue;
+
+    @include respond-to(desktop) {
+      font-size: 1.2rem;
+      line-height: normal;
+    }
+  }
+  
+  &__description {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: $Desaturated-Dark-Blue;
+  }
+
+  &__footer {
+    width: 100%;
+    height: 60px;
+    @include content-diection();
+    @include content-alignment(space-between, center);
+    position: relative;
+    grid-area: footer;
+  }
+  
+  &__author {
+    width: 100%;
+    padding: 0 1.5rem;
+    @include content-diection();
+    gap: 1rem;
+
+    @include respond-to(desktop) {
+      padding: 0 2rem;
+    }
+  }
+
+  &__author-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__author-info {
+    @include content-diection(column);
+    gap: 0.2rem;
+  }
+
+  &__author-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $Very-Dark-Grayish-Blue;
+  }
+  
+  &__date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $Grayish-Blue;
+  }
+
+  &__share-panel {
+    width: 100%;
+    height: inherit;
+    padding: 0 1.5rem;
+    @include content-diection();
+    @include content-alignment(start, center);
+    gap: 1rem;
+    border-radius: 0 0 10px 10px;
+    background-color: $Very-Dark-Grayish-Blue;
+    position: absolute;
+
+    @include respond-to(desktop) {
+      width: auto;
+      height: auto;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      gap: 0.8rem;
+      position: absolute;
+      top: -65px;
+      right: -63px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 12px;
+        border-style: solid;
+        border-color: $Very-Dark-Grayish-Blue transparent transparent transparent;
+      }
+    }
+  }
+
+  &__share-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $Grayish-Blue;
+    letter-spacing: 0.3rem;
+  }
+
+  &__share {
+    position: absolute;
+    right: 1.5rem;
+
+    @include respond-to(desktop) {
+      right: 2rem;
+    }
+  }
+
+  &__share-btn {
+    width: 30px;
+    height: 30px;
+    @include content-diection();
+    @include content-alignment();
+    border-radius: 50%;
+    background-color: $Light-Grayish-Blue;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.active {
+  background-color: $Grayish-Blue;
+   background-color: $Desaturated-Dark-Blue;
+  & svg path {
+    fill: white;
+  }
+}

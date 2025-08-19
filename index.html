@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">  
+  <title>Frontend Mentor | Article preview component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/style.css">
+
+
+</head>
+<body>
+
+  <main class="article-preview">
+    <article class="article-preview__card">
+      <figure class="article-preview__image-wrapper">
+        <img src="images/drawers.jpg" alt="Mueble verde con decoración" class="article-preview__image">
+      </figure>
+      <section class="article-preview__content">
+        <h1 class="article-preview__title">
+          Shift the overall look and feel by adding these wonderful touches to furniture in your home
+        </h1>
+        <p class="article-preview__description">
+          Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting. I’ve got some simple tips to help you make any room feel complete.
+        </p>
+      </section>
+      <footer class="article-preview__footer">
+        <div class="article-preview__author " id="author">
+          <img src="images/avatar-michelle.jpg" alt="Michelle Appleton" class="article-preview__author-avatar">
+          <div class="article-preview__author-info">
+            <span class="article-preview__author-name">Michelle Appleton</span>
+            <span class="article-preview__date">28 Jun 2020</span>
+          </div>
+        </div>
+        <!-- visible solo en estado activo -->
+        <div class="article-preview__share-panel hidden" id="share-panel">
+          <span class="article-preview__share-label">Share</span>
+          <a href="#" class="article-preview__social article-preview__social--facebook" aria-label="Facebook">
+            <img src="images/icon-facebook.svg" alt="Facebook">
+          </a>
+          <a href="#" class="article-preview__social article-preview__social--twitter" aria-label="Twitter">
+            <img src="images/icon-twitter.svg" alt="Twitter">
+          </a>
+          <a href="#" class="article-preview__social article-preview__social--pinterest" aria-label="Pinterest">
+            <img src="images/icon-pinterest.svg" alt="Pinterest">
+          </a>
+        </div>
+        <div class="article-preview__share">
+          <button class="article-preview__share-btn" aria-label="Compartir" id="btn-share">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13"><path fill="#6E8098" d="M15 6.495L8.766.014V3.88H7.441C3.33 3.88 0 7.039 0 10.936v2.049l.589-.612C2.59 10.294 5.422 9.11 8.39 9.11h.375v3.867L15 6.495z"/></svg>
+          </button>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>
